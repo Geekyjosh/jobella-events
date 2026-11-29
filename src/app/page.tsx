@@ -256,7 +256,7 @@ export default function Home() {
           </div>
         </div>
         <div className="container footer-bottom">
-          <span>© {new Date().getFullYear()} Jobella Events &amp; More Ltd. All rights reserved.</span>
+          <span>© 2026 Jobella Events &amp; More Ltd. All rights reserved.</span>
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>
