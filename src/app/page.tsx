@@ -232,7 +232,34 @@ export default function Home() {
       </section>
 
       <a className="floating-whatsapp" href="https://wa.me/2348053090312?text=Hello%20Jobella%20Events%2C%20I%27d%20like%20to%20make%20an%20event%20enquiry." target="_blank" rel="noreferrer" aria-label="Chat with Jobella on WhatsApp"><Icon name="message" /></a>
-      <footer className="site-footer"><div className="container footer-inner"><span>© Jobella Events &amp; More Ltd. All rights reserved.</span></div></footer>
+      <footer className="site-footer">
+        <div className="container footer-main">
+          <div className="footer-about">
+            <h2>Jobella Events <span>&amp; More Ltd.</span></h2>
+            <p>Thoughtful event planning, elegant decoration and seamless coordination for celebrations that feel truly yours.</p>
+            <p className="footer-location"><Icon name="pin" /> Lagos, Nigeria</p>
+          </div>
+          <div className="footer-column">
+            <h3>Explore</h3>
+            <a href="#home">Home</a><a href="#about">About us</a><a href="#services">Our services</a><a href="#portfolio">Our work</a><a href="#contact">Contact</a>
+          </div>
+          <div className="footer-column">
+            <h3>What we do</h3>
+            <a href="#services">Event planning</a><a href="#services">Event decoration</a><a href="#services">D-day coordination</a><a href="#services">Venue styling</a><a href="#services">Event consultation</a>
+          </div>
+          <div className="footer-column footer-contact">
+            <h3>Get in touch</h3>
+            <a href="tel:+2348053090312"><Icon name="phone" /> 0805 309 0312</a>
+            <a href="mailto:jobellaevents.ng@gmail.com"><Icon name="mail" /> jobellaevents.ng@gmail.com</a>
+            <a href="https://wa.me/2348053090312" target="_blank" rel="noreferrer"><Icon name="message" /> WhatsApp</a>
+            <a href="https://www.instagram.com/jobellaevents/" target="_blank" rel="noreferrer"><Icon name="instagram" /> Instagram</a>
+          </div>
+        </div>
+        <div className="container footer-bottom">
+          <span>© {new Date().getFullYear()} Jobella Events &amp; More Ltd. All rights reserved.</span>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </footer>
     </main>
   );
 }
