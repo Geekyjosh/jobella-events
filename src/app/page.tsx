@@ -41,7 +41,13 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeIntroSlide, setActiveIntroSlide] = useState(0);
   const introTouchStart = useRef<number | null>(null);
-  const introImages = [1, 2, 3, 4, 5].map((number) => `/images/events/event-image${number}.webp`);
+  const introImages = [
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1519225421980-888cbf7b6d2b?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85"
+  ];
   const [activeFilter, setActiveFilter] = useState("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
@@ -182,7 +188,6 @@ export default function Home() {
           <div className="gallery-grid">
             {filteredGallery.map((item, index) => <button type="button" className={index === 0 ? "gallery-item gallery-feature" : "gallery-item"} key={item.title} onClick={() => setLightboxIndex(gallery.findIndex((photo) => photo.title === item.title))} aria-label={"View " + item.title}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><span className="gallery-overlay"><span>{item.category}</span><strong>{item.title}</strong></span></button>)}
           </div>
-          <p className="portfolio-note">Photography shown is illustrative. Jobella's event portfolio can be added here as project photographs are supplied.</p>
         </div>
       </section>
 
