@@ -31,6 +31,15 @@ const services = [
   { number: "06", title: "Corporate Events", text: "Polished event experiences that reflect your organisation and its people.", icon: "briefcase" },
 ];
 
+const eventShowcases = [
+  { title: "Wedding", images: ["photo-1519741497674-611481863552","photo-1519225421980-888cbf7b6d2b","photo-1511795409834-ef04bbd61622","photo-1464366400600-7168b8af9bc3"] },
+  { title: "Dinner", images: ["photo-1517248135467-4c7edcad34c4","photo-1414235077428-338989a2e8c0","photo-1515003197210-e0cd7184f8b5","photo-1514933651103-005eec06c04b"] },
+  { title: "Birthday", images: ["photo-1530103862676-de8c9de7b5d3","photo-1464195244916-405fa0a82545","photo-1507504031003-b417219a0read","photo-1513151233558-d860c5398176"] },
+  { title: "Retirement", images: ["photo-1511578314322-379c3c1b0b9a","photo-1511795409834-ef04bbd61622","photo-1519167758481-83f550bb49b3","photo-1505373877841-8d25f7d46678"] },
+  { title: "Corporate", images: ["photo-1497366754035-f200968a6e72","photo-1511578314322-379c3c1b0b9a","photo-1505373877841-8d25f7d46678","photo-1517248135467-4c7edcad34c4"] },
+  { title: "Backdrop", images: ["photo-1519167758481-83f550bb49b3","photo-1507504031003-b417219a0read","photo-1519225421980-888cbf7b6d2b","photo-1464366400600-7168b8af9bc3"] },
+].map((category) => ({ ...category, images: category.images.map((image) => `https://images.unsplash.com/${image}?auto=format&fit=crop&w=800&q=85`) }));
+
 const gallery = [
   { title: "Wedding celebrations", category: "Weddings", image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=85" },
   { title: "Beautifully considered details", category: "Event styling", image: "https://images.unsplash.com/photo-1519225421980-888cbf7b6d2b?auto=format&fit=crop&w=900&q=85" },
@@ -40,6 +49,7 @@ const gallery = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeIntroSlide, setActiveIntroSlide] = useState(0);
+  const eventRailRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const introTouchStart = useRef<number | null>(null);
   const introImages = [
     "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85",
@@ -175,6 +185,26 @@ export default function Home() {
             {services.map((service) => <article className="service-card" key={service.number}><span className="service-number">{service.number}</span><div><h3>{service.title}</h3><p>{service.text}</p></div><span className="service-icon"><Icon name={service.icon} /></span></article>)}
           </div>
           <div className="service-foot"><span>Need something more specific?</span><a className="text-link" href="#contact">Tell us about your event <Icon name="arrow" /></a></div>
+        </div>
+      </section>
+
+      <section className="event-showcases section-pad reveal-on-scroll" aria-label="Event galleries">
+        <div className="container">
+          <div className="section-heading event-showcases-heading">
+            <div><p className="eyebrow">OUR EVENT COLLECTIONS</p><h2>Celebrations, styled<br /><em>with intention.</em></h2></div>
+            <p>Explore a glimpse of the occasions and beautiful settings we bring to life.</p>
+          </div>
+          {eventShowcases.map((category) => (
+            <div className="event-showcase-row" key={category.title}>
+              <div className="event-showcase-title"><h3>{category.title}</h3><div className="event-showcase-controls">
+                <button type="button" aria-label={`Scroll ${category.title} images left`} onClick={() => eventRailRefs.current[category.title]?.scrollBy({ left: -eventRailRefs.current[category.title]!.clientWidth, behavior: "smooth" })}>‹</button>
+                <button type="button" aria-label={`Scroll ${category.title} images right`} onClick={() => eventRailRefs.current[category.title]?.scrollBy({ left: eventRailRefs.current[category.title]!.clientWidth, behavior: "smooth" })}>›</button>
+              </div></div>
+              <div className="event-showcase-track" ref={(node) => { eventRailRefs.current[category.title] = node; }} aria-label={`${category.title} photographs`}>
+                {category.images.map((image, index) => <div className="event-showcase-image" key={image}><img src={image} alt={`${category.title} event setup ${index + 1}`} loading="lazy" decoding="async" /></div>)}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

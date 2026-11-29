@@ -145,3 +145,21 @@ html{scroll-behavior:smooth}
 @media(max-width:700px){.footer-main{grid-template-columns:1fr 1fr;gap:32px 22px;padding-top:46px;padding-bottom:38px}.footer-about{grid-column:1/-1}.footer-about h2{font-size:25px}.footer-column h3{font-size:12px}.footer-column>a{font-size:13px;overflow-wrap:anywhere}.footer-contact{grid-column:1/-1}.footer-bottom{min-height:70px;align-items:flex-start;justify-content:center;flex-direction:column;gap:8px;padding-top:15px;padding-bottom:15px}.footer-bottom span,.footer-bottom a{font-size:11px}}
 
 @media(max-width:700px){.hero-occasions{font-size:13px;line-height:1.9;margin-top:-8px}.hero-occasions span{padding:0 4px}.hero h1{max-width:520px;line-height:1.13}}
+
+/* Category-based event showcase sliders */
+.event-showcases{background:#f6eee4}
+.event-showcases-heading{margin-bottom:46px}
+.event-showcase-row{margin:0 0 42px}
+.event-showcase-row:last-child{margin-bottom:0}
+.event-showcase-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.event-showcase-title h3{font:500 29px/1.2 Georgia,serif;color:var(--brown);margin:0}
+.event-showcase-controls{display:flex;gap:8px}
+.event-showcase-controls button{width:40px;height:40px;border:1px solid #cdb7a5;background:transparent;color:var(--brown);font-size:27px;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.event-showcase-controls button:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.event-showcase-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.event-showcase-track::-webkit-scrollbar{display:none}
+.event-showcase-image{height:260px;overflow:hidden;background:#e2d4c5;scroll-snap-align:start}
+.event-showcase-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease}
+.event-showcase-image:hover img{transform:scale(1.045)}
+@media(max-width:700px){.event-showcases{padding-top:52px;padding-bottom:52px}.event-showcases-heading{margin-bottom:34px}.event-showcase-row{margin-bottom:32px}.event-showcase-title h3{font-size:25px}.event-showcase-track{grid-auto-columns:calc((100% - 10px)/2);gap:10px}.event-showcase-image{height:220px}.event-showcase-controls button{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.event-showcase-image img{transition:none}}
