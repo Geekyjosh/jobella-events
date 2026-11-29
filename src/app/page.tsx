@@ -257,7 +257,6 @@ export default function Home() {
         </div>
         <div className="container footer-bottom">
           <span>© 2026 Jobella Events &amp; More Ltd. All rights reserved.</span>
-          <a href="#home">Back to top ↑</a>
         </div>
       </footer>
     </main>
