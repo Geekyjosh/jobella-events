@@ -138,9 +138,10 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="container hero-content">
           <p className="eyebrow eyebrow-light">EVENT PLANNING · DECORATION · STYLING</p>
-          <h1>Beautifully planned.<br /><em>Unforgettable</em> moments.</h1>
-          <p className="hero-copy">We bring your ideas to life with thoughtful planning, elegant styling and seamless coordination for celebrations that feel truly yours.</p>
-          <div className="hero-actions"><a className="button button-gold" href="#contact">Start planning <Icon name="calendar" /></a><a className="text-link text-link-light" href="#portfolio">Explore our work <Icon name="arrow" /></a></div>
+          <h1>Luxury events.<br /><em>Thoughtfully planned.</em><br />Beautifully executed.</h1>
+          <p className="hero-copy">From concept to completion, Jobella Events &amp; More creates exceptional celebrations through luxury event planning, creative decoration, styling, and seamless coordination.</p>
+          <p className="hero-occasions">Weddings <span>|</span> Birthdays <span>|</span> Corporate Events <span>|</span> Private Celebrations</p>
+          <div className="hero-actions"><a className="button button-gold" href="#contact">Plan Your Event <Icon name="calendar" /></a><a className="text-link text-link-light" href="#portfolio">View Our Portfolio <Icon name="arrow" /></a></div>
         </div>
       </section>
 
