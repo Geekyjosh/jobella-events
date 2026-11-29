@@ -142,7 +142,7 @@ export default function Home() {
           <p className="hero-copy">We bring your ideas to life with thoughtful planning, elegant styling and seamless coordination for celebrations that feel truly yours.</p>
           <div className="hero-actions"><a className="button button-gold" href="#contact">Start planning <Icon name="calendar" /></a><a className="text-link text-link-light" href="#portfolio">Explore our work <Icon name="arrow" /></a></div>
         </div>
-        <div className="hero-caption"><span>01 / 03</span><span>Creating moments worth remembering</span></div>
+        <span>Creating moments worth remembering</span></div>
       </section>
 
       <section className="intro section-pad reveal-on-scroll" id="about">
