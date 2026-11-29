@@ -46,7 +46,9 @@ export default function Home() {
     "https://images.unsplash.com/photo-1519225421980-888cbf7b6d2b?auto=format&fit=crop&w=1400&q=85",
     "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=85",
     "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=85",
-    "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85"
+    "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1507504031003-b417219a0read?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1507504031003-b417219a0read?auto=format&fit=crop&w=1400&q=85"
   ];
   const [activeFilter, setActiveFilter] = useState("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
