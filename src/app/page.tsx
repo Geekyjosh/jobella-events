@@ -93,23 +93,12 @@ export default function Home() {
   const eventRailRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const introTouchStart = useRef<number | null>(null);
   const introImages = ["/images/intro/event-image1.webp","/images/intro/event-image2.webp","/images/intro/event-image3.webp","/images/intro/event-image4.webp","/images/intro/event-image5.webp","/images/intro/event-image6.webp","/images/intro/event-image7.webp"];
-  const [activeFilter, setActiveFilter] = useState("All");
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
-  const filteredGallery = activeFilter === "All" ? gallery : gallery.filter((item) => item.category === activeFilter);
-  const galleryFilters = Array.from(new Set(gallery.map((item) => item.category)));
 
   useEffect(() => {
     const timer = window.setInterval(() => setActiveIntroSlide((current) => (current + 1) % introImages.length), 2000);
     return () => window.clearInterval(timer);
   }, [introImages.length]);
-
-  useEffect(() => {
-    if (lightboxIndex === null) return;
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setLightboxIndex(null); };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [lightboxIndex]);
 
   const submitEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -246,18 +235,14 @@ export default function Home() {
         <div className="container">
           <div className="section-heading portfolio-heading">
             <div><p className="eyebrow">A LOOK AT THE POSSIBILITIES</p><h2>Made for moments<br /><em>that matter.</em></h2></div>
-            <p>Every celebration has its own character. Our approach is to make the atmosphere as special as the occasion itself.</p>
+            <p>A small selection of celebrations and spaces we've helped bring to life. Explore the complete collection by event category.</p>
           </div>
-          <div className="gallery-filters" aria-label="Filter event gallery">
-            {galleryFilters.map((filter) => <button type="button" key={filter} className={activeFilter === filter ? "gallery-filter active" : "gallery-filter"} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</button>)}
+          <div className="gallery-grid portfolio-preview-grid">
+            {gallery.filter((item) => ["Backdrops", "Birthdays", "Corporate", "Dinner", "Retirement", "Weddings"].includes(item.category)).filter((item) => item.image.endsWith("1.webp")).map((item) => <a className="gallery-item" key={item.image} href="/portfolio"><img src={item.image} alt={`${item.category} event by Jobella Events & More`} loading="lazy" decoding="async" /><span className="gallery-overlay"><span>{item.category}</span></span></a>)}
           </div>
-          <div className="gallery-grid">
-            {filteredGallery.map((item, index) => <button type="button" className={index === 0 ? "gallery-item gallery-feature" : "gallery-item"} key={item.title} onClick={() => setLightboxIndex(gallery.findIndex((photo) => photo.title === item.title))} aria-label={"View " + item.title}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><span className="gallery-overlay"><span>{item.category}</span></span></button>)}
-          </div>
+          <div className="portfolio-view-more"><a className="button button-gold" href="/portfolio">View More <Icon name="arrow" /></a></div>
         </div>
       </section>
-
-      {lightboxIndex !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Event photograph preview" onClick={() => setLightboxIndex(null)}><button type="button" className="lightbox-close" onClick={() => setLightboxIndex(null)} aria-label="Close image preview">×</button><button type="button" className="lightbox-nav previous" aria-label="Previous image" onClick={(event) => { event.stopPropagation(); setLightboxIndex((lightboxIndex + gallery.length - 1) % gallery.length); }}>‹</button><img src={gallery[lightboxIndex].image} alt={gallery[lightboxIndex].title} onClick={(event) => event.stopPropagation()} /><button type="button" className="lightbox-nav next" aria-label="Next image" onClick={(event) => { event.stopPropagation(); setLightboxIndex((lightboxIndex + 1) % gallery.length); }}>›</button></div>}
 
       <section className="transformation section-pad reveal-on-scroll">
         <div className="container transformation-grid">
