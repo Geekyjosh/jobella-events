@@ -284,7 +284,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="container footer-main">
           <div className="footer-about">
-            <h2>Jobella Events <span>&amp; More Ltd.</span></h2>
+            <a className="footer-brand" href="#home" aria-label="Jobella Events & More home"><img src="/images/logo/jobella-events-logo.svg" alt="Jobella Events & More Ltd." /></a>
             <p>Thoughtful event planning, elegant decoration and seamless coordination for celebrations that feel truly yours.</p>
             <p className="footer-location"><Icon name="pin" /> Lagos, Nigeria</p>
           </div>
