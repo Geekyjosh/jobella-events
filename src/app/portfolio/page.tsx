@@ -52,7 +52,8 @@ const gallery = [
   { title: "Wedding celebration 10", category: "Weddings", image: "/images/portfolio/wedding10.webp" },
 ];
 
-const categories = Array.from(new Set(gallery.map((item) => item.category)));
+const categoryOrder = ["Weddings", "Birthdays", "Corporate", "Dinner", "Retirement", "Backdrops"];
+const categories = categoryOrder.filter((category) => gallery.some((item) => item.category === category));
 
 export default function PortfolioPage() {
   return (
@@ -77,7 +78,7 @@ export default function PortfolioPage() {
       <div className="container portfolio-category-list">
         {categories.map((category) => (
           <section className="portfolio-category" id={category.toLowerCase()} key={category}>
-            <div className="portfolio-category-heading"><p className="eyebrow">OUR WORK</p><h2>{category}</h2><span>{gallery.filter((item) => item.category === category).length} photographs</span></div>
+            <div className="portfolio-category-heading"><p className="eyebrow">OUR WORK</p><h2>{category}</h2></div>
             <div className="portfolio-page-grid">
               {gallery.filter((item) => item.category === category).map((item) => (
                 <figure key={item.image}><img src={item.image} alt={`${category} event by Jobella Events & More`} loading="lazy" decoding="async" /></figure>
