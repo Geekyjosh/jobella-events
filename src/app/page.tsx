@@ -97,7 +97,7 @@ export default function Home() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
   const filteredGallery = activeFilter === "All" ? gallery : gallery.filter((item) => item.category === activeFilter);
-  const galleryFilters = ["All", ...Array.from(new Set(gallery.map((item) => item.category)))];
+  const galleryFilters = Array.from(new Set(gallery.map((item) => item.category)));
 
   useEffect(() => {
     const timer = window.setInterval(() => setActiveIntroSlide((current) => (current + 1) % introImages.length), 2000);
@@ -252,12 +252,12 @@ export default function Home() {
             {galleryFilters.map((filter) => <button type="button" key={filter} className={activeFilter === filter ? "gallery-filter active" : "gallery-filter"} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</button>)}
           </div>
           <div className="gallery-grid">
-            {filteredGallery.map((item, index) => <button type="button" className={index === 0 ? "gallery-item gallery-feature" : "gallery-item"} key={item.title} onClick={() => setLightboxIndex(gallery.findIndex((photo) => photo.title === item.title))} aria-label={"View " + item.title}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><span className="gallery-overlay"><span>{item.category}</span><strong>{item.title}</strong></span></button>)}
+            {filteredGallery.map((item, index) => <button type="button" className={index === 0 ? "gallery-item gallery-feature" : "gallery-item"} key={item.title} onClick={() => setLightboxIndex(gallery.findIndex((photo) => photo.title === item.title))} aria-label={"View " + item.title}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><span className="gallery-overlay"><span>{item.category}</span></span></button>)}
           </div>
         </div>
       </section>
 
-      {lightboxIndex !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Event photograph preview" onClick={() => setLightboxIndex(null)}><button type="button" className="lightbox-close" onClick={() => setLightboxIndex(null)} aria-label="Close image preview">×</button><button type="button" className="lightbox-nav previous" aria-label="Previous image" onClick={(event) => { event.stopPropagation(); setLightboxIndex((lightboxIndex + gallery.length - 1) % gallery.length); }}>‹</button><img src={gallery[lightboxIndex].image} alt={gallery[lightboxIndex].title} onClick={(event) => event.stopPropagation()} /><button type="button" className="lightbox-nav next" aria-label="Next image" onClick={(event) => { event.stopPropagation(); setLightboxIndex((lightboxIndex + 1) % gallery.length); }}>›</button><p>{gallery[lightboxIndex].title}</p></div>}
+      {lightboxIndex !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Event photograph preview" onClick={() => setLightboxIndex(null)}><button type="button" className="lightbox-close" onClick={() => setLightboxIndex(null)} aria-label="Close image preview">×</button><button type="button" className="lightbox-nav previous" aria-label="Previous image" onClick={(event) => { event.stopPropagation(); setLightboxIndex((lightboxIndex + gallery.length - 1) % gallery.length); }}>‹</button><img src={gallery[lightboxIndex].image} alt={gallery[lightboxIndex].title} onClick={(event) => event.stopPropagation()} /><button type="button" className="lightbox-nav next" aria-label="Next image" onClick={(event) => { event.stopPropagation(); setLightboxIndex((lightboxIndex + 1) % gallery.length); }}>›</button></div>}
 
       <section className="transformation section-pad reveal-on-scroll">
         <div className="container transformation-grid">
