@@ -163,3 +163,9 @@ html{scroll-behavior:smooth}
 .event-showcase-image:hover img{transform:scale(1.045)}
 @media(max-width:700px){.event-showcases{padding-top:52px;padding-bottom:52px}.event-showcases-heading{margin-bottom:34px}.event-showcase-row{margin-bottom:32px}.event-showcase-title h3{font-size:25px}.event-showcase-track{grid-auto-columns:calc((100% - 10px)/2);gap:10px}.event-showcase-image{height:220px}.event-showcase-controls button{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.event-showcase-image img{transition:none}}
+
+
+/* Jobella brand logo in the main navigation */
+.brand{flex:0 0 auto;min-width:0}
+.brand-logo{display:block;width:auto;height:58px;max-width:220px;object-fit:contain}
+@media(max-width:700px){.brand-logo{height:46px;max-width:165px}}

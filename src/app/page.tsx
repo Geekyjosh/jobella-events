@@ -32,18 +32,59 @@ const services = [
 ];
 
 const eventShowcases = [
-  { title: "Wedding", images: ["photo-1519741497674-611481863552","photo-1519225421980-888cbf7b6d2b","photo-1511795409834-ef04bbd61622","photo-1464366400600-7168b8af9bc3"] },
-  { title: "Dinner", images: ["photo-1517248135467-4c7edcad34c4","photo-1414235077428-338989a2e8c0","photo-1515003197210-e0cd7184f8b5","photo-1514933651103-005eec06c04b"] },
-  { title: "Birthday", images: ["photo-1530103862676-de8c9de7b5d3","photo-1464195244916-405fa0a82545","photo-1507504031003-b417219a0read","photo-1513151233558-d860c5398176"] },
-  { title: "Retirement", images: ["photo-1511578314322-379c3c1b0b9a","photo-1511795409834-ef04bbd61622","photo-1519167758481-83f550bb49b3","photo-1505373877841-8d25f7d46678"] },
-  { title: "Corporate", images: ["photo-1497366754035-f200968a6e72","photo-1511578314322-379c3c1b0b9a","photo-1505373877841-8d25f7d46678","photo-1517248135467-4c7edcad34c4"] },
-  { title: "Backdrop", images: ["photo-1519167758481-83f550bb49b3","photo-1507504031003-b417219a0read","photo-1519225421980-888cbf7b6d2b","photo-1464366400600-7168b8af9bc3"] },
-].map((category) => ({ ...category, images: category.images.map((image) => `https://images.unsplash.com/${image}?auto=format&fit=crop&w=800&q=85`) }));
+  { title: "Wedding", images: ["/images/wedding/wedding1.webp", "/images/wedding/wedding2.webp", "/images/wedding/wedding3.webp", "/images/wedding/wedding4.webp", "/images/wedding/wedding5.webp", "/images/wedding/wedding6.webp", "/images/wedding/wedding7.webp", "/images/wedding/wedding8.webp", "/images/wedding/wedding9.webp", "/images/wedding/wedding10.webp"] },
+  { title: "Dinner", images: ["/images/dinner/dinner1.webp", "/images/dinner/dinner2.webp", "/images/dinner/dinner3.webp", "/images/dinner/dinner4.webp", "/images/dinner/dinner5.webp"] },
+  { title: "Birthday", images: ["/images/birthday/birthday1.webp", "/images/birthday/birthday2.webp", "/images/birthday/birthday3.webp", "/images/birthday/birthday4.webp", "/images/birthday/birthday5.webp", "/images/birthday/birthday6.webp", "/images/birthday/birthday7.webp", "/images/birthday/birthday8.webp", "/images/birthday/birthday9.webp"] },
+  { title: "Retirement", images: ["/images/retirement/retirement1.webp", "/images/retirement/retirement2.webp", "/images/retirement/retirement3.webp", "/images/retirement/retirement4.webp", "/images/retirement/retirement5.webp", "/images/retirement/retirement6.webp", "/images/retirement/retirement7.webp", "/images/retirement/retirement8.webp", "/images/retirement/retirement9.webp"] },
+  { title: "Corporate", images: ["/images/corporate/corporate1.webp", "/images/corporate/corporate2.webp", "/images/corporate/corporate3.webp", "/images/corporate/corporate4.webp", "/images/corporate/corporate5.webp", "/images/corporate/corporate6.webp", "/images/corporate/corporate7.webp", "/images/corporate/corporate8.webp"] },
+  { title: "Backdrop", images: ["/images/backdrop/backdrop1.webp", "/images/backdrop/backdrop2.webp", "/images/backdrop/backdrop3.webp"] },
+];
 
 const gallery = [
-  { title: "Wedding celebrations", category: "Weddings", image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=85" },
-  { title: "Beautifully considered details", category: "Event styling", image: "https://images.unsplash.com/photo-1519225421980-888cbf7b6d2b?auto=format&fit=crop&w=900&q=85" },
-  { title: "An evening to remember", category: "Private celebrations", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85" },
+  { title: "Event backdrop 1", category: "Backdrops", image: "/images/portfolio/backdrop1.webp" },
+  { title: "Birthday celebration 1", category: "Birthdays", image: "/images/portfolio/birthday1.webp" },
+  { title: "Corporate event 1", category: "Corporate", image: "/images/portfolio/corporate1.webp" },
+  { title: "Dinner event 1", category: "Dinner", image: "/images/portfolio/dinner1.webp" },
+  { title: "Retirement celebration 1", category: "Retirement", image: "/images/portfolio/retirement1.webp" },
+  { title: "Wedding celebration 1", category: "Weddings", image: "/images/portfolio/wedding1.webp" },
+  { title: "Event backdrop 2", category: "Backdrops", image: "/images/portfolio/backdrop2.webp" },
+  { title: "Birthday celebration 2", category: "Birthdays", image: "/images/portfolio/birthday2.webp" },
+  { title: "Corporate event 2", category: "Corporate", image: "/images/portfolio/corporate2.webp" },
+  { title: "Dinner event 2", category: "Dinner", image: "/images/portfolio/dinner2.webp" },
+  { title: "Retirement celebration 2", category: "Retirement", image: "/images/portfolio/retirement2.webp" },
+  { title: "Wedding celebration 2", category: "Weddings", image: "/images/portfolio/wedding2.webp" },
+  { title: "Event backdrop 3", category: "Backdrops", image: "/images/portfolio/backdrop3.webp" },
+  { title: "Birthday celebration 3", category: "Birthdays", image: "/images/portfolio/birthday3.webp" },
+  { title: "Corporate event 3", category: "Corporate", image: "/images/portfolio/corporate3.webp" },
+  { title: "Dinner event 3", category: "Dinner", image: "/images/portfolio/dinner3.webp" },
+  { title: "Retirement celebration 3", category: "Retirement", image: "/images/portfolio/retirement3.webp" },
+  { title: "Wedding celebration 3", category: "Weddings", image: "/images/portfolio/wedding3.webp" },
+  { title: "Birthday celebration 4", category: "Birthdays", image: "/images/portfolio/birthday4.webp" },
+  { title: "Corporate event 4", category: "Corporate", image: "/images/portfolio/corporate4.webp" },
+  { title: "Dinner event 4", category: "Dinner", image: "/images/portfolio/dinner4.webp" },
+  { title: "Retirement celebration 4", category: "Retirement", image: "/images/portfolio/retirement4.webp" },
+  { title: "Wedding celebration 4", category: "Weddings", image: "/images/portfolio/wedding4.webp" },
+  { title: "Birthday celebration 5", category: "Birthdays", image: "/images/portfolio/birthday5.webp" },
+  { title: "Corporate event 5", category: "Corporate", image: "/images/portfolio/corporate5.webp" },
+  { title: "Dinner event 5", category: "Dinner", image: "/images/portfolio/dinner5.webp" },
+  { title: "Retirement celebration 5", category: "Retirement", image: "/images/portfolio/retirement5.webp" },
+  { title: "Wedding celebration 5", category: "Weddings", image: "/images/portfolio/wedding5.webp" },
+  { title: "Birthday celebration 6", category: "Birthdays", image: "/images/portfolio/birthday6.webp" },
+  { title: "Corporate event 6", category: "Corporate", image: "/images/portfolio/corporate6.webp" },
+  { title: "Retirement celebration 6", category: "Retirement", image: "/images/portfolio/retirement6.webp" },
+  { title: "Wedding celebration 6", category: "Weddings", image: "/images/portfolio/wedding6.webp" },
+  { title: "Birthday celebration 7", category: "Birthdays", image: "/images/portfolio/birthday7.webp" },
+  { title: "Corporate event 7", category: "Corporate", image: "/images/portfolio/corporate7.webp" },
+  { title: "Retirement celebration 7", category: "Retirement", image: "/images/portfolio/retirement7.webp" },
+  { title: "Wedding celebration 7", category: "Weddings", image: "/images/portfolio/wedding7.webp" },
+  { title: "Birthday celebration 8", category: "Birthdays", image: "/images/portfolio/birthday8.webp" },
+  { title: "Corporate event 8", category: "Corporate", image: "/images/portfolio/corporate8.webp" },
+  { title: "Retirement celebration 8", category: "Retirement", image: "/images/portfolio/retirement8.webp" },
+  { title: "Wedding celebration 8", category: "Weddings", image: "/images/portfolio/wedding8.webp" },
+  { title: "Birthday celebration 9", category: "Birthdays", image: "/images/portfolio/birthday9.webp" },
+  { title: "Retirement celebration 9", category: "Retirement", image: "/images/portfolio/retirement9.webp" },
+  { title: "Wedding celebration 9", category: "Weddings", image: "/images/portfolio/wedding9.webp" },
+  { title: "Wedding celebration 10", category: "Weddings", image: "/images/portfolio/wedding10.webp" },
 ];
 
 export default function Home() {
@@ -51,15 +92,7 @@ export default function Home() {
   const [activeIntroSlide, setActiveIntroSlide] = useState(0);
   const eventRailRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const introTouchStart = useRef<number | null>(null);
-  const introImages = [
-    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85",
-    "https://images.unsplash.com/photo-1519225421980-888cbf7b6d2b?auto=format&fit=crop&w=1400&q=85",
-    "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=85",
-    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=85",
-    "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",
-    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85",
-    "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1400&q=85"
-  ];
+  const introImages = ["/images/intro/event-image1.webp","/images/intro/event-image2.webp","/images/intro/event-image3.webp","/images/intro/event-image4.webp","/images/intro/event-image5.webp","/images/intro/event-image6.webp","/images/intro/event-image7.webp"];
   const [activeFilter, setActiveFilter] = useState("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
@@ -135,6 +168,7 @@ export default function Home() {
 
       <header className="site-header">
         <div className="container nav-wrap">
+          <a className="brand" href="#home" aria-label="Jobella Events & More home"><img className="brand-logo" src="/images/logo/jobella-events-logo.svg" alt="Jobella Events & More" /></a>
           <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span></span><span></span><span></span></button>
           <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
             <a href="#home">Home</a><a href="#about">About us</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
@@ -228,7 +262,7 @@ export default function Home() {
       <section className="transformation section-pad reveal-on-scroll">
         <div className="container transformation-grid">
           <div><p className="eyebrow">THE TRANSFORMATION</p><h2>From an empty space<br /><em>to a moment that stays.</em></h2><p className="transformation-copy">A thoughtful event comes together through creative direction, careful planning and details that bring a space to life.</p><a className="text-link" href="#contact">Let's plan your event <Icon name="arrow" /></a></div>
-          <div className="transformation-visual"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85" alt="Elegant celebration venue styled for an event" loading="lazy" /><span>Thoughtfully styled. Beautifully remembered.</span></div>
+          <div className="transformation-visual"><img src="/images/backdrop/backdrop1.webp" alt="Elegant celebration venue styled for an event" loading="lazy" /><span>Thoughtfully styled. Beautifully remembered.</span></div>
         </div>
       </section>
 
